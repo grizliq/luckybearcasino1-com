@@ -1,5 +1,5 @@
 /* Перед запуском замените на отдельную реферальную ссылку нового сайта. */
-const partnerUrl = "https://fastgame777.xyz/9M8hLa";
+const partnerUrl = "https://superplay111.ink/4MGn7l";
 for (const link of document.querySelectorAll("[data-ref]")) {
   link.href = partnerUrl;
   link.addEventListener("click", () => {
