@@ -1,17 +1,11 @@
-/* Перед запуском замените на отдельную реферальную ссылку нового сайта. */
-const partnerUrl = "https://superplay111.ink/4MGn7l";
-for (const link of document.querySelectorAll("[data-ref]")) {
-  link.href = partnerUrl;
-  link.addEventListener("click", () => {
-    const section = link.closest("header, section");
-    const placement = link.closest("header")
-      ? "header"
-      : section?.id || section?.classList[0] || "page";
-    if (typeof window.ym === "function") {
-      window.ym(114782100, "reachGoal", "partner_click", {
-        placement,
-        path: window.location.pathname
-      });
-    }
-  });
-}
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("a[data-ref]");
+  if (!link || typeof window.ym !== "function") return;
+
+  const block = link.closest("header, section, footer, main");
+  const placement = link.dataset.offerPlacement || block?.id ||
+    block?.classList[0] || block?.tagName.toLowerCase() || "page";
+  const path = location.pathname;
+  window.ym(114782100, "reachGoal", "partner_click", { placement, path });
+  window.ym(114782100, "params", { partner_click: { [path]: placement } });
+});
